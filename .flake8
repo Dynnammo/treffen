@@ -1,2 +1,2 @@
 [flake8]
-exclude = common/settings.py, treffen/migrations/
+exclude = common/settings.py,*/common/settings.py,treffen/migrations/*,*/treffen/migrations/*

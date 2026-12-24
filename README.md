@@ -19,7 +19,7 @@ The game is developed in the form of a web application built on the Django Frame
 - Clever Cloud (because 🇫🇷 hosting is ❤️ ).
 
 ### Developement setup
-Prerequesites : Postgresql, Python 3.9 at least, Pip. Done on Manjaro/ArchLinux, no guarantee on other OS yet ¯\_(ツ)_/¯.
+Prerequesites : Postgresql 15 at least, Python 3.12 at least, Pip. Done on Manjaro/ArchLinux, no guarantee on other OS yet ¯\_(ツ)_/¯.
 - Clone the project (`git clone git@github.com:Dynnammo/treffen.git && cd treffen`)
 - Install your virtual environment (in my case I use [pew](https://github.com/berdario/pew))
 - Go into your virtual environment (in my case `pew new treffen && pew setproject treffen`)

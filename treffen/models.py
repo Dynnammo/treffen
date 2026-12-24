@@ -110,6 +110,9 @@ class Game(models.Model):
         return self.name
 
     def save(self, *args, **kwargs):
+        if self._state.adding:
+            self.status = self.WAITING_TO_START
+            return super().save(*args, **kwargs)
         if self.players.count() < 2:
             self.status = self.WAITING_TO_START
         elif self.mission_set.count() < self.players.count():
