@@ -1,15 +1,13 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
 repos:
-- repo: https://gitlab.com/pycqa/flake8
-  rev: 3.9.2
+- repo: https://github.com/pycqa/flake8
+  rev: 7.5.0
   hooks:
     - id: flake8
       args: [--config, .flake8]
 
 - repo: https://github.com/gitguardian/ggshield
-  rev: v1.10.5
+  rev: v1.57.0
   hooks:
     - id: ggshield
-      language_version: python3
-      stages: [commit]
