@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block content %}
-<h1>Game {{ player.game.name }}</h1>
+<h1>{% trans "Game" %} {{ player.game.name }}</h1>
 {% if is_out %}
-<p> You're out of the game! </>
+<p>{% trans "You're out of the game!" %}</p>
 {% else %}
   {% if player.ziel.name %}
-    <p>Name of your target: {{ player.ziel.name  }}</p>
+    <p>{% trans "Name of your target:" %} {{ player.ziel.name }}</p>
   {% endif %}
 
 {% comment %} {% if player.ziel.picture.url %}
@@ -15,17 +16,17 @@
 {% endif %} {% endcomment %}
 
 
-  <p>Your mission :{{ player.mission }}</p>
+  <p>{% trans "Your mission:" %} {{ player.mission }}</p>
 
-  <p> Enter the player code if you have succeeded in your mission </p>
+  <p>{% trans "Enter the player code if you have succeeded in your mission" %}</p>
   <form method="POST">
       {% csrf_token %}
       {{ form.as_p }}
-      <input type="submit" value="Enter"/>
+      <input type="submit" value="{% trans 'Enter' %}"/>
   </form>
 
 <p id="player_code" style="border: solid #444444;">
-  If you were targeted: click here to reveal your player code during a short time
+  {% trans "If you were targeted: click here to reveal your player code during a short time" %}
 </p>
 <script>
   let player_code = document.querySelector('#player_code')
