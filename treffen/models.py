@@ -1,5 +1,8 @@
-from django.db import models
 import random
+
+from django.conf import settings
+from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Player(models.Model):
@@ -7,25 +10,29 @@ class Player(models.Model):
     IS_PLAYING = 'S'
     IS_OUT = 'IO'
     PLAYER_STATUS = [
-        (WAITING, 'Waiting'),
-        (IS_PLAYING, 'Is playing'),
-        (IS_OUT, 'Is out')
+        (WAITING, _('Waiting')),
+        (IS_PLAYING, _('Is playing')),
+        (IS_OUT, _('Is out'))
     ]
     name = models.CharField(
+        _('Name'),
         max_length=30,
         blank=True
     )
     picture = models.ImageField(
+        _('Picture'),
         upload_to='uploads/',
         null=True,
         blank=True
     )
     player_code = models.CharField(
+        _('Player code'),
         max_length=10,
         blank=True
     )
     ziel = models.OneToOneField(
         'self',
+        verbose_name=_('Target'),
         on_delete=models.CASCADE,
         related_name='jaeger',
         blank=True,
@@ -33,17 +40,20 @@ class Player(models.Model):
     )
     game = models.ForeignKey(
         'Game',
+        verbose_name=_('Game'),
         on_delete=models.CASCADE,
         related_name='players'
     )
     mission = models.ForeignKey(
         'Mission',
+        verbose_name=_('Mission'),
         on_delete=models.CASCADE,
         related_name='affected_players',
         null=True,
         blank=True
     )
     status = models.CharField(
+        _('Status'),
         max_length=20,
         choices=PLAYER_STATUS,
         default='W'
@@ -73,34 +83,44 @@ class Game(models.Model):
     COOPERATION = 'CO'
     CHAMPIONSHIP = 'CH'
     GAME_MODES = [
-        (BATTLE_ROYALE, 'Battle Royale'),
-        (COOPERATION, 'Cooperation'),
-        (CHAMPIONSHIP, 'Championship')
+        (BATTLE_ROYALE, _('Battle Royale')),
+        (COOPERATION, _('Cooperation')),
+        (CHAMPIONSHIP, _('Championship'))
     ]
     WAITING_TO_START = 'WTS'
     STARTED = 'S'
     PAUSED = 'P'
     OVER = 'O'
     GAME_STATUS = [
-        (WAITING_TO_START, 'Waiting to start'),
-        (STARTED, 'Started'),
-        (PAUSED, 'Paused'),
-        (OVER, 'Over')
+        (WAITING_TO_START, _('Waiting to start')),
+        (STARTED, _('Started')),
+        (PAUSED, _('Paused')),
+        (OVER, _('Over'))
     ]
     name = models.CharField(
+        _('Name'),
         max_length=20,
         blank=True,
     )
+    locale = models.CharField(
+        _('Locale'),
+        max_length=5,
+        choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE
+    )
     type = models.CharField(
+        _('Type'),
         max_length=20,
         choices=GAME_MODES,
         default='BR'
     )
     mission_set = models.ManyToManyField(
         'Mission',
+        verbose_name=_('Missions'),
         related_name='affected_games'
     )
     status = models.CharField(
+        _('Status'),
         max_length=20,
         choices=GAME_STATUS,
         default='W'
@@ -166,9 +186,11 @@ class Game(models.Model):
 
 class Mission(models.Model):
     name = models.CharField(
+        _('Name'),
         max_length=30
     )
     description = models.TextField(
+        _('Description'),
         max_length=180
     )
 

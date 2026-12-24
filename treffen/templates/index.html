@@ -1,15 +1,11 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block content %}
-    <h1>Welcome on Treffen !</h1>
-    <p>Please register to a game</p>
-    {% if form.errors %}
-        {% for error in form.errors %}
-            <p>{{ error }}</p>
-        {% endfor %}
-    {% endif %}
+    <h1>{% trans "Welcome on Treffen !" %}</h1>
+    <p>{% trans "Please register to a game" %}</p>
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
-        <input type="submit" value="Enter"/>
+        <input type="submit" value="{% trans 'Enter' %}"/>
     </form>
 {% endblock content %}

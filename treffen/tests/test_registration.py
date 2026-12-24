@@ -26,7 +26,7 @@ def test_form_game_not_valid(client, basic_game):
 
     errors = resp.context_data['form'].errors
     assert len(errors) != 0
-    assert errors['Invalid game']
+    assert errors['game_name']
 
 
 def test_form_invalid_registration(client, basic_game):
@@ -40,7 +40,7 @@ def test_form_invalid_registration(client, basic_game):
 
     errors = resp.context_data['form'].errors
     assert len(errors) != 0
-    assert errors['Invalid identification']
+    assert errors['__all__']
 
 
 def test_form_valid(client, basic_game):

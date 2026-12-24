@@ -5,6 +5,7 @@ from .mixins import (
 from django.contrib import messages
 from django.urls import reverse
 from django.shortcuts import redirect
+from django.utils.translation import gettext as _
 from .forms import (
     RegistrationForm,
     ZielValidationForm
@@ -35,10 +36,10 @@ class WaitingView(TemplateView):
     def get(self, request, *args, **kwargs):
         game = Game.objects.get(id=request.COOKIES['game_id'])
         if game.status == 'S':
-            messages.success(self.request, 'Game has just started!')
+            messages.success(self.request, _('Game has just started!'))
             url = reverse('game')
             return redirect(url)
-        messages.error(self.request, 'Game has not started yet')
+        messages.error(self.request, _('Game has not started yet'))
         return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -62,16 +63,16 @@ class GameView(FormView):
         current_game = Game.objects.get(id=self.request.COOKIES['game_id'])
 
         if current_player.status == current_player.IS_OUT:
-            messages.warning(self.request, 'You are out of the game')
+            messages.warning(self.request, _('You are out of the game'))
 
         if current_game.status == current_game.OVER:
             if current_player.ziel is None:
                 messages.warning(
-                    self.request, 'You are out of the game'
+                    self.request, _('You are out of the game')
                 )
             else:
                 messages.warning(
-                    self.request, 'You have won the game'
+                    self.request, _('You have won the game')
                 )
             return redirect(reverse('end_game'))
         return response
@@ -84,7 +85,7 @@ class GameView(FormView):
         current_game = current_player.game
 
         if current_player.status == current_player.IS_OUT:
-            messages.warning(self.request, 'You are out of the game')
+            messages.warning(self.request, _('You are out of the game'))
             return redirect(reverse("end_game"))
         else:
             if form.cleaned_data['player_code'] == (
@@ -93,11 +94,11 @@ class GameView(FormView):
                 current_player.get_next_ziel()
                 current_game.check_if_finished()
                 messages.success(
-                    self.request, 'Good job ! Here is your new ziel!'
+                    self.request, _('Good job ! Here is your new ziel!')
                 )
             else:
                 messages.error(
-                    self.request, 'The code you have entered is wrong 😠'
+                    self.request, _('The code you have entered is wrong 😠')
                 )
 
         return response

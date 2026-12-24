@@ -28,6 +28,15 @@ Prerequesites : Postgresql 15 at least, Python 3.12 at least, Pip. Done on Manja
 - Run : `python manage.py runserver`
 - You're done. Give yourself a *Kartoffelnsalat* to celebrate.
 
+### Internationalization
+Games use English by default. Admins can select English or French in the `Locale` field of each game in the Django admin. Registration errors, game pages, dashboard text, and flash messages use the selected game's locale.
+
+Translation catalogs are stored in `locale/`. After changing translatable strings, regenerate and compile the French catalog with Gettext installed:
+```
+python manage.py makemessages -l fr
+python manage.py compilemessages
+```
+
 ### Production setup
 #### First and foremost...
 ⚠️ For *every deployment method*, you'll need first: ⚠️

@@ -1,11 +1,13 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
+
 from .models import Player, Game
 
 
 class RegistrationForm(forms.ModelForm):
     game_name = forms.CharField(
         max_length=Game.name.field.max_length,
-        label="Game name",
+        label=_('Game name'),
         required=True
     )
 
@@ -16,14 +18,14 @@ class RegistrationForm(forms.ModelForm):
     def is_valid(self):
         valid = super(RegistrationForm, self).is_valid()
         cleaned_data = self.cleaned_data
-        if not cleaned_data['picture'] and not cleaned_data['name']:
-            self._errors['Invalid identification'] = (
-                'Name or picture must be given'
-            )
+        if not cleaned_data.get('picture') and not cleaned_data.get('name'):
+            self.add_error(None, _('Name or picture must be given'))
             return False
-        if Game.objects.filter(name=cleaned_data['game_name']).count() == 0:
-            self._errors['Invalid game'] = (
-                'Game does not exist: please check game name'
+        game_name = cleaned_data.get('game_name')
+        if game_name and not Game.objects.filter(name=game_name).exists():
+            self.add_error(
+                'game_name',
+                _('Game does not exist: please check game name')
             )
             return False
         return valid

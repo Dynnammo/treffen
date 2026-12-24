@@ -1,0 +1,206 @@
+# Treffen French translations.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Treffen 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 10:42+0000\n"
+"PO-Revision-Date: 2026-12-24 10:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: common/settings.py:124
+msgid "English"
+msgstr "Anglais"
+
+#: common/settings.py:125
+msgid "French"
+msgstr "Français"
+
+#: treffen/forms.py:10
+msgid "Game name"
+msgstr "Nom de la partie"
+
+#: treffen/forms.py:22
+msgid "Name or picture must be given"
+msgstr "Veuillez indiquer un nom ou une image"
+
+#: treffen/forms.py:28
+msgid "Game does not exist: please check game name"
+msgstr "La partie n'existe pas : veuillez vérifier son nom"
+
+#: treffen/models.py:13
+msgid "Waiting"
+msgstr "En attente"
+
+#: treffen/models.py:14
+msgid "Is playing"
+msgstr "En jeu"
+
+#: treffen/models.py:15
+msgid "Is out"
+msgstr "Éliminé"
+
+#: treffen/models.py:18 treffen/models.py:101 treffen/models.py:189
+#: treffen/templates/admin/dashboard.html:9
+msgid "Name"
+msgstr "Nom"
+
+#: treffen/models.py:23
+msgid "Picture"
+msgstr "Image"
+
+#: treffen/models.py:29
+msgid "Player code"
+msgstr "Code joueur"
+
+#: treffen/models.py:35 treffen/templates/admin/dashboard.html:10
+msgid "Target"
+msgstr "Cible"
+
+#: treffen/models.py:43 treffen/templates/game.html:5
+msgid "Game"
+msgstr "Partie"
+
+#: treffen/models.py:49 treffen/templates/admin/dashboard.html:11
+msgid "Mission"
+msgstr "Mission"
+
+#: treffen/models.py:56 treffen/models.py:123
+msgid "Status"
+msgstr "Statut"
+
+#: treffen/models.py:86
+msgid "Battle Royale"
+msgstr "Battle Royale"
+
+#: treffen/models.py:87
+msgid "Cooperation"
+msgstr "Coopération"
+
+#: treffen/models.py:88
+msgid "Championship"
+msgstr "Championnat"
+
+#: treffen/models.py:95
+msgid "Waiting to start"
+msgstr "En attente de démarrage"
+
+#: treffen/models.py:96
+msgid "Started"
+msgstr "Démarrée"
+
+#: treffen/models.py:97
+msgid "Paused"
+msgstr "En pause"
+
+#: treffen/models.py:98
+msgid "Over"
+msgstr "Terminée"
+
+#: treffen/models.py:106
+msgid "Locale"
+msgstr "Langue"
+
+#: treffen/models.py:112
+msgid "Type"
+msgstr "Type"
+
+#: treffen/models.py:119
+msgid "Missions"
+msgstr "Missions"
+
+#: treffen/models.py:193
+msgid "Description"
+msgstr "Description"
+
+#: treffen/templates/admin/dashboard.html:4
+msgid "Admin view of the game"
+msgstr "Administration de la partie"
+
+#: treffen/templates/admin/dashboard.html:12
+msgid "Code"
+msgstr "Code"
+
+#: treffen/templates/base.html:8
+msgid "Main"
+msgstr "Accueil"
+
+#: treffen/templates/end_game.html:4
+msgid "Game is over !"
+msgstr "La partie est terminée !"
+
+#: treffen/templates/end_game.html:5
+msgid "Thanks for your participation !"
+msgstr "Merci pour votre participation !"
+
+#: treffen/templates/game.html:7
+msgid "You're out of the game!"
+msgstr "Vous êtes éliminé !"
+
+#: treffen/templates/game.html:10
+msgid "Name of your target:"
+msgstr "Nom de votre cible :"
+
+#: treffen/templates/game.html:20
+msgid "Your mission:"
+msgstr "Votre mission :"
+
+#: treffen/templates/game.html:22
+msgid "Enter the player code if you have succeeded in your mission"
+msgstr "Saisissez le code joueur si vous avez réussi votre mission"
+
+#: treffen/templates/game.html:26 treffen/templates/index.html:9
+msgid "Enter"
+msgstr "Valider"
+
+#: treffen/templates/game.html:30
+msgid ""
+"If you were targeted: click here to reveal your player code during a short "
+"time"
+msgstr "Si vous avez été ciblé : cliquez ici pour révéler votre code joueur "
+"pendant quelques instants"
+
+#: treffen/templates/index.html:4
+msgid "Welcome on Treffen !"
+msgstr "Bienvenue sur Treffen !"
+
+#: treffen/templates/index.html:5
+msgid "Please register to a game"
+msgstr "Veuillez vous inscrire à une partie"
+
+#: treffen/templates/waiting.html:4
+#, python-format
+msgid "You are player %(name)s and you are registered for the game %(game)s"
+msgstr "Vous êtes le joueur %(name)s et vous êtes inscrit à la partie %(game)s"
+
+#: treffen/views.py:39
+msgid "Game has just started!"
+msgstr "La partie vient de commencer !"
+
+#: treffen/views.py:42
+msgid "Game has not started yet"
+msgstr "La partie n'a pas encore commencé"
+
+#: treffen/views.py:66 treffen/views.py:71 treffen/views.py:88
+msgid "You are out of the game"
+msgstr "Vous êtes éliminé"
+
+#: treffen/views.py:75
+msgid "You have won the game"
+msgstr "Vous avez gagné la partie"
+
+#: treffen/views.py:97
+msgid "Good job ! Here is your new ziel!"
+msgstr "Bravo ! Voici votre nouvelle cible !"
+
+#: treffen/views.py:101
+msgid "The code you have entered is wrong 😠"
+msgstr "Le code que vous avez saisi est incorrect 😠"
